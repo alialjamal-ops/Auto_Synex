@@ -3,10 +3,6 @@
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const BASE=document.currentScript.src.replace(/motion\.js.*$/,''),D=document,$$=(s,e=D)=>[...e.querySelectorAll(s)],SP='cubic-bezier(.2,1.5,.4,1)',OUT='cubic-bezier(.2,.8,.2,1)',CO=D.documentElement.dataset.course;
 D.documentElement.classList.add('mo');try{CSS.registerProperty({name:'--p',syntax:'<angle>',inherits:true,initialValue:'0deg'})}catch{}
-// ---------- العوالم ----------
-let eng;const load=()=>eng??=new Promise((ok,no)=>{const s=D.createElement('script');s.src=BASE+'w3/worlds.js';s.onload=()=>ok(window.W3);s.onerror=no;D.head.append(s)});
-const lite=navigator.connection?.saveData,prog=i=>{try{const b=i.closest('.dr')?.querySelector('.bar i');if(b)return parseFloat(b.style.width)/100||0;const g=CO&&window.AS?.get();return g?g.pct||0:$$('.dr .bar i').reduce((a,b)=>a+parseFloat(b.style.width)/400,0)||0}catch{return 0}};
-const near=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;near.unobserve(e.target);const i=e.target,k=/art\/(\w+?)(-s)?\.webp/.exec(i.src)?.[1];if(k)load().then(w=>w.mount(i,k,{p:prog(i)})).catch(()=>{})}),{rootMargin:'250px'});
 // ---------- دخول العناصر مرة واحدة ----------
 const num=e=>{const m=/^(\+?)([\d,]+)(%?)$/.exec(e.textContent.trim());if(!m)return;const v=+m[2].replace(/,/g,'');if(v<2)return;const f=e.textContent,t0=performance.now(),d=Math.min(1100,400+v*12);let w='';const go=n=>{if(!e.isConnected||w&&e.textContent!=w)return;const u=Math.min(1,(n-t0)/d);if(u==1){e.textContent=f;return}w=m[1]+Math.round(v*(1-(1-u)**3)).toLocaleString('en-US')+m[3];e.textContent=w;w=e.textContent;requestAnimationFrame(go)};requestAnimationFrame(go)};
 const IN={'.nd .bt':(e,i)=>e.animate([{transform:'translateY(46px) scale(.4)',opacity:0},{transform:'none',opacity:1}],{duration:620,delay:i*70,easing:SP,fill:'backwards'}),
@@ -37,7 +33,7 @@ const judged=f=>{const ok=f.classList.contains('gok'),b=$$('#gs .ok,#gs .no').fi
  else b.filter(e=>e.classList.contains('no')).forEach(e=>e.animate([0,-9,8,-6,4,0].map(v=>({transform:`translateX(${v}px)`})),{duration:420}));
  f.animate([{transform:'translateY(70%)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,1.25,.4,1)'})};
 // ---------- متابعة الصفحة ----------
-const all=Object.keys(IN).join();let q=0;const scan=()=>{q=0;$$(all).forEach(e=>{if(!seen.has(e)){seen.add(e);io.observe(e)}});if(!lite)$$('.xh .wl img,.wd3 img').forEach(e=>{if(!seen.has(e)){seen.add(e);near.observe(e)}});road();walk()};
+const all=Object.keys(IN).join();let q=0;const scan=()=>{q=0;$$(all).forEach(e=>{if(!seen.has(e)){seen.add(e);io.observe(e)}});road();walk()};
 const ask=()=>{if(!q)q=setTimeout(scan,70)};new MutationObserver(ms=>{let k=0;for(const m of ms){if(m.type=='attributes'){const c=m.target.classList;if(c.contains('gf')&&(c.contains('gok')||c.contains('gno'))&&!/\bg(ok|no)\b/.test(m.oldValue||''))judged(m.target)}else if(!FX.contains(m.target))k=1}if(k)ask()}).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
 if(D.readyState=='complete')ask();else addEventListener('load',ask);
 addEventListener('hashchange',()=>D.querySelector('main')?.animate([{opacity:.0},{opacity:1}],{duration:260,easing:'ease-out'}));
@@ -45,7 +41,6 @@ addEventListener('hashchange',()=>D.querySelector('main')?.animate([{opacity:.0}
 const TL='.dr,.tiles a,.lv a,.stats div,.sum div';let tc;addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const c=e.target.closest?.(TL);if(tc&&tc!=c)tc.style.removeProperty('--rx'),tc.style.removeProperty('--ry');tc=c;if(!c)return;const r=c.getBoundingClientRect(),k=c.matches('.dr')?7:13;c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*k+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*k+'deg');c.style.setProperty('--gx',(e.clientX-r.left)/r.width*100+'%');c.style.setProperty('--gy',(e.clientY-r.top)/r.height*100+'%')},{passive:true});
 window.MO={burst,scan};
 const st=D.createElement('style');st.textContent=`
-.w3c{position:absolute;opacity:0;transition:opacity .45s;pointer-events:none;max-width:none}.w3c.on{opacity:1}.wl img,.wd3 img{transition:opacity .45s .1s,transform .6s}.wd3{position:relative}
 .xh::before{inset:-420px!important;animation:mst 70s linear infinite}@keyframes mst{to{transform:translate(420px,420px)}}
 .xh h1{animation:mh1 .9s cubic-bezier(.2,.8,.2,1)}@keyframes mh1{from{clip-path:inset(0 0 100% 0);transform:translateY(.35em)}to{clip-path:inset(-20% -20% -20% -20%)}}
 .road3 .b{animation:mrd 1.5s linear infinite}@keyframes mrd{to{stroke-dashoffset:-17}}

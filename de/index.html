@@ -198,8 +198,33 @@ footer{background:var(--n1);color:#ffffffb8}
 .asb0{transition:transform .3s,opacity .3s}.asb0.away{transform:translateY(120px);opacity:0;pointer-events:none}
 :not(a).gh{background:none;border:0;color:var(--ink)}.lv .bar{position:relative;z-index:1;background:#ffffff3d!important}.lv .bar i{background:#fff!important}
 .asb span{display:block!important}.asb span::after{content:"";display:block;clear:both}.asb span>b[dir=ltr]{float:left}
+
+.mth{position:relative;width:168px;aspect-ratio:1;flex:none}.mth img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px #0003)}.mth img+img{animation:mthx 3s ease-in-out infinite}@keyframes mthx{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
+.snd{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:14px}.snd>div:last-child{display:grid;gap:4px;text-align:center}.snd .big{font:900 clamp(32px,9vw,46px)/1.1 Zain,Barlow;color:var(--ac);direction:ltr;justify-self:center}.snd strong{font-size:20px}
+.sh1{font-size:18.5px;line-height:1.95;margin:0 0 12px}.warn{background:#ffc23326;border-radius:18px;padding:13px 16px;line-height:1.85;margin-bottom:16px}.warn b{display:block}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}.sw button,.pr2 button{display:flex;align-items:center;gap:10px;text-align:start;padding:12px;min-height:66px;justify-content:flex-start}.sw svg,.pr2 svg{width:22px;flex:none}.sw b,.pr2 b{display:block;font-size:19px;line-height:1.3;overflow-wrap:anywhere}.sw small,.pr2 small{color:var(--mut);font-size:14.5px;line-height:1.5;display:block}.pr2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.sw button.on,.pr2 button.on{box-shadow:0 0 0 3px #ffc233}
+.spn{display:block;font:900 46px/1.1 Zain,Barlow}.spn.g{color:var(--das)}.spn.m{color:var(--ac)}.spn.r{color:var(--die)}
+.tip{display:flex;align-items:center;gap:14px;text-align:start;background:var(--soft);border-radius:20px;padding:10px 14px;margin:12px auto;max-width:470px}.tip .mth{width:84px}.tip p{margin:0;line-height:1.75}
+.pair [hidden],.ps1[hidden]{display:none!important}.pair .micb+span{font:inherit}
+.auc{margin-top:18px;text-align:start}.auc .mem li{align-items:center}.auc button{margin-top:12px}
+@media(prefers-reduced-motion:reduce){.mth img+img{animation:none;opacity:0}}
+
+.trc{display:block;width:min(100%,440px);margin:0 auto 8px;background:var(--bg);border:2px solid var(--line);border-radius:28px;touch-action:none;box-shadow:var(--lift)}
+.hw{font-weight:600;font-size:19px;background:var(--soft);border-radius:16px;padding:10px 14px;margin-bottom:14px}
+.gs textarea.s,.tst textarea.s{width:100%;min-height:76px;padding:14px 16px;font-size:21px;line-height:1.5;border-radius:20px}
+
+/* صور حقيقية تملأ الواجهة */
+.xh .wl,.gh0 .wl{position:absolute;inset:0;z-index:-1;margin:0;display:block;overflow:hidden;translate:none}.xh .wl::before{all:unset;content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to left,var(--n1) 4%,color-mix(in srgb,var(--n1),transparent 18%) 32%,color-mix(in srgb,var(--n1),transparent 78%) 66%,transparent),linear-gradient(to top,var(--n1),transparent 38%)}
+.xh .wl img,.gh0 .wl img{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;max-height:none;object-fit:cover;filter:none;translate:calc(var(--mx,0)*-12px) calc(var(--my,0)*-8px);transition:translate .7s cubic-bezier(.2,.7,.2,1);animation:kb 26s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.xh .w{min-height:clamp(440px,62vh,680px)}.xh::before{display:none}.xh h1,.xh p{text-shadow:0 2px 22px color-mix(in srgb,var(--n1),transparent 30%)}.gh0 h1{text-shadow:none;filter:drop-shadow(0 4px 20px #0007)}
+.xh .wl img[src*=ph-de]{object-position:50% 70%}.xh .wl img[src*=ph-media]{object-position:40% 45%}@media(min-width:861px){.xh .wl img[src*=ph-media]{width:150%;inset-inline:auto;left:-50%}}
+.wd3{padding:0!important;overflow:hidden;position:relative;display:block!important}.wd3 img{object-fit:cover!important;filter:none!important;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}.dr:hover .wd3 img{transform:scale(1.05)!important}
+@media(max-width:860px){.xh .wl,.gh0 .wl{position:relative;inset:auto;order:-1;height:min(78vw,420px);width:100vw;margin:-10px calc(50% - 50vw) -64px!important;-webkit-mask-image:linear-gradient(#000 58%,transparent);mask-image:linear-gradient(#000 58%,transparent)}.xh .wl::before{background:linear-gradient(to top,color-mix(in srgb,var(--n1),transparent 25%),transparent 60%)}.xh .w{min-height:0;align-content:start}.wd3{height:240px}}
+@media(prefers-reduced-motion:reduce){.xh .wl img{animation:none!important}}
+@media(min-width:861px){.drw .doors .dr .wd3{top:0;height:calc(100% - 190px);transform:none}.drw .wd3 img,.drw .dr:hover .wd3 img{width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}.drw .doors .dr:not(.on) .wd3 img{filter:saturate(.75) brightness(.8)!important}.drw .dr .wd3 img{transition:filter .5s,transform .7s}}
 </style><nav class="dock" aria-label="تنقّل سريع"><a href="#home"><img src="../img/o/house.webp" alt="">الرئيسية</a><a href="#words"><img src="../img/o/apple.webp" alt="">الكلمات</a><a href="#sound"><img src="../img/o/mic.webp" alt="">الصوت</a><a href="#review"><img src="../img/o/brain.webp" alt="">المراجعة</a><a href="#exams"><img src="../img/o/trophy.webp" alt="">الامتحانات</a></nav>
-<footer><div class="w">النطق بأصوات نسائية اصطناعية من نموذج Supertonic 3. المشاهد والمساعدون من تصميم خاص بالموقع، والأيقونات الصغيرة من مجموعة Fluent Emoji المفتوحة. المنهج يتبع مستويات الإطار الأوروبي، وليس امتحاناً رسمياً.</div></footer>
-<script src="../assist.js"></script><script src="missions.js"></script><script src="../path.js"></script><script src="app.js"></script><script src="../motion.js"></script>
+<footer><div class="w">النطق بأصوات نسائية اصطناعية من نموذج Supertonic 3. صور الواجهات حقيقية من Unsplash، والمساعدون من تصميم خاص بالموقع، والأيقونات الصغيرة من مجموعة Fluent Emoji المفتوحة. المنهج يتبع مستويات الإطار الأوروبي، وليس امتحاناً رسمياً.</div></footer>
+<script src="../assist.js"></script><script src="../path.js"></script><script src="app.js"></script><script src="../motion.js"></script>
 </body>
 </html>

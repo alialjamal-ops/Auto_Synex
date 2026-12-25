@@ -40,7 +40,7 @@ if(still||!G){addEventListener('resize',()=>{build();draw(1)});return}
 G.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
 if(window.Lenis&&matchMedia('(pointer:fine)').matches){const l=new Lenis({lerp:.12,anchors:true});l.on('scroll',ScrollTrigger.update);G.ticker.add(t=>l.raf(t*1000));G.ticker.lagSmoothing(0)}
 // البطل يبتعد بهدوء حين تنزل
-G.to('.hp',{yPercent:14,scale:.93,ease:'none',scrollTrigger:{trigger:'#hr',start:'top top',end:'bottom top',scrub:true}});
+G.to('.hp .wl',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#hr',start:'top top',end:'bottom top',scrub:true}});
 const mm=G.matchMedia(),road=pin=>{const o={u:0};let on=P.map(()=>null);draw(0);P.forEach(p=>G.set(p.children,{opacity:.28}));
  const lit=()=>P.forEach((p,i)=>{const y=o.u>=at[i]-.012;if(y===on[i])return;const f=on[i]===null&&!y;on[i]=y;if(f)return;G.to(p.children,{opacity:y?1:.28,duration:.35,overwrite:'auto'});G.fromTo(p.children[0],{scale:y?.7:1},{scale:1,duration:.7,ease:y?'back.out(2.6)':'none'})});
  G.to(o,{u:1,ease:'none',onUpdate(){draw(o.u);lit()},scrollTrigger:pin?{trigger:jr,start:'top top',end:'+=170%',pin:true,scrub:.6,anticipatePin:1,onRefreshInit:build,onRefresh:()=>{draw(o.u);lit()}}:{trigger:st,start:'top 62%',end:'bottom 72%',scrub:.4,onRefreshInit:build,onRefresh:()=>{draw(o.u);lit()}}});
