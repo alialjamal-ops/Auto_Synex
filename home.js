@@ -30,10 +30,10 @@ if(!still)$('#cert').addEventListener('pointermove',e=>{if(e.pointerType!='mouse
 // ---------- الطريق ----------
 const jr=$('#jr'),st=$('.jst',jr),sv=$('.jrd',jr),P=$$('.jp',st),fx=$('.jf',st);fx.innerHTML=AS.face('happy',innerWidth<861?70:92,'de');
 const ps=$$('path',sv);let L=0,at=[];
-const build=()=>{const w=st.clientWidth,h=st.clientHeight,v=innerWidth<861,c=P.map(p=>[p.offsetLeft,p.offsetTop]),a=v?[w+(innerWidth-w)/2+40,c[0][1]]:[w+Math.max(80,(innerWidth-w)/2+40),c[0][1]+30],all=[a,...c];
+const build=()=>{const w=st.clientWidth,h=st.clientHeight,v=innerWidth<861,c=P.map(p=>[p.offsetLeft,p.offsetTop]),rt=D.documentElement.dir=='rtl',ed=v?(innerWidth-w)/2+40:Math.max(80,(innerWidth-w)/2+40),a=[rt?w+ed:-ed,c[0][1]+(v?0:30)],all=[a,...c];
  const d=all.map((p,i)=>{if(!i)return`M${p}`;const o=all[i-1],m=v?(o[1]+p[1])/2:(o[0]+p[0])/2;return v?`C${o[0]},${m} ${p[0]},${m} ${p}`:`C${m},${o[1]} ${m},${p[1]} ${p}`}).join('');
  sv.setAttribute('viewBox',`0 0 ${w} ${h}`);ps.forEach(p=>p.setAttribute('d',d));L=ps[1].getTotalLength();
- at=c.map(p=>{let a=0,z=L;for(let i=0;i<22;i++){const m=(a+z)/2,q=ps[1].getPointAtLength(m);(v?q.y<p[1]:q.x>p[0])?a=m:z=m}return a/L})};
+ at=c.map(p=>{let a=0,z=L;for(let i=0;i<22;i++){const m=(a+z)/2,q=ps[1].getPointAtLength(m);(v?q.y<p[1]:rt?q.x>p[0]:q.x<p[0])?a=m:z=m}return a/L})};
 const draw=u=>{const l=L*u,q=ps[1].getPointAtLength(l);[1,2].forEach(i=>{ps[i].style.strokeDasharray=`${l} ${L+99}`;ps[i].style.opacity=l<2?0:''});const w=fx.offsetWidth;fx.style.transform=`translate(${q.x-w/2}px,${q.y-w*1.02-Math.abs(Math.sin(l/34))*9}px)`};
 build();draw(1);
 if(still||!G){addEventListener('resize',()=>{build();draw(1)});return}
