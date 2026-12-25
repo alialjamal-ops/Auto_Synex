@@ -88,10 +88,13 @@ input,select{min-height:50px;border:2px solid var(--line);border-radius:12px;bac
 .crt h2{font-size:clamp(26px,3.2vw,38px)}.sv h2{font-size:24px}
 @media(max-width:860px){.jp h3{font-size:18.5px}.jp p{font-size:15px}}
 @media(max-width:420px){.gh0 .lg{gap:10px}.gh0 .lg i{width:60px;border-radius:16px}}
-.mini b{overflow-wrap:anywhere}[dir=ltr] .mini b{font-size:17px}
+.mini b{overflow-wrap:normal;hyphens:none}[dir=ltr] .mini b{font-size:15.5px;letter-spacing:-.01em}
 /* الطريق من اليسار في الإنجليزية */
 [dir=ltr] .jp:nth-of-type(1){--x:9%}[dir=ltr] .jp:nth-of-type(2){--x:29.5%}[dir=ltr] .jp:nth-of-type(4){--x:70.5%}[dir=ltr] .jp:nth-of-type(5){--x:91%}
 @media(max-width:860px){[dir=ltr] .jp:nth-of-type(odd){--x:18%}[dir=ltr] .jp:nth-of-type(even){--x:82%}[dir=ltr] .jp div,[dir=ltr] .jp.up div,[dir=ltr] .jp.dn div{right:auto;left:70px}[dir=ltr] .jp.lf div{left:auto;right:70px}}
 @media(max-width:860px){.doors{margin-top:0!important}}
 @media(max-width:480px){.tt button{font-size:15px;padding:6px 8px;gap:6px}.tt .as{width:38px!important}}
 @media(max-width:380px){.brand span{font-size:17px}}
+@media(min-width:861px) and (max-width:1180px){[dir=ltr] .mini{inset-inline:12px;padding-inline:0}[dir=ltr] .mini b{font-size:14px}[role=tablist] button{font-size:14.5px!important;padding-inline:8px!important;gap:6px!important}[role=tablist] button img{width:34px!important}}
+@media(max-width:380px),(min-width:861px) and (max-width:1180px){.tt{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)!important}.tt button{padding-inline:6px!important;gap:4px!important;font-size:14px!important}.tt button img{width:32px!important;flex:none}}
+@media(min-width:861px) and (max-width:960px){.mini b{font-size:13.5px!important}.mini{inset-inline:9px!important;padding-inline:0}}
