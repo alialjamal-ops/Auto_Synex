@@ -53,7 +53,7 @@ def patch(f,s):
     return s
 rd=lambda f:open(R+f,encoding='utf8').read()
 def wr(f,s): open(R+f,'w',encoding='utf8').write(s)
-JS=['hub.js','home.js','assist.js','engine.js','path.js','quest.js','code/cfg.js','media/cfg.js','prompt/cfg.js']
+JS=['hub.js','home.js','assist.js','engine.js','path.js','quest.js','cert.js','code/cfg.js','media/cfg.js','prompt/cfg.js']
 for f in JS: wr(f[:-3]+'.en.js','// ملف مولّد: عدّل '+f+' ثم شغّل tools/i18n/build.py\n'+patch(f,ui(f,rd(f),False)))
 SW='<script>try{if(localStorage.getItem("glang")=="ar")location.replace("ar.html"+location.search+location.hash)}catch(e){}</script>'
 for f in['ar.html','code/ar.html','media/ar.html','prompt/ar.html']:
@@ -61,13 +61,15 @@ for f in['ar.html','code/ar.html','media/ar.html','prompt/ar.html']:
     k='\x00L\x00';sw=re.search(r'<a class="lang".*?</a>',s)[0];s=s.replace(sw,k);s=ui(f,s,True)
     s=re.sub(r'((?:content|aria-label|alt|placeholder|title)=")([^"]*[\u0600-\u06ff][^"]*)"',lambda m:m[0],s).replace(k,sw)
     s=s.replace('lang="ar" dir="rtl"','lang="en" dir="ltr"',1).replace('<meta charset="utf-8">','<meta charset="utf-8">'+SW,1)
-    s=re.sub(r'(src="(?:\.\./)?(?:hub|home|assist|engine|path|quest|cfg))\.js"',r'\1.en.js"',s).replace('readex-pro-arabic-wght','readex-pro-latin-wght')
+    s=re.sub(r'(src="(?:\.\./)?(?:hub|home|assist|engine|path|quest|cert|cfg))(?:\.en)?\.js(?:\?v=\w+)?"',r'\1.en.js"',s).replace('readex-pro-arabic-wght','readex-pro-latin-wght')
     wr(f.replace('ar.html','index.html'),patch(f,s))
 for c in('code','media','prompt'):
-    for n in('lessons','cases','deep','projects'):
+    for n in('lessons','cases','deep','projects','std','bank'):
         d=json.load(open(f'{R}{c}/{n}.json'))
         if c=='code' and n=='lessons': [mark(x) for l in d for x in l['s']]
         if c=='code' and n=='cases': [mark(x) for v in d.values() for x in v['q']]
+        if c=='code' and n=='bank':
+            for x in d: x['o']=[code(v) for v in x['o']]
         d=walk(d,f'{c}/{n}')
         if c=='prompt' and n=='lessons':
             for l in d:

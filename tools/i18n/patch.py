@@ -4,7 +4,7 @@ PATCH={
 ("const lat=s=>!/[\\u0600-\\u06ff]/.test(s)&&/[A-Za-z0-9]/.test(s);","const lat=s=>s?.[0]=='\\u2060';"),
 (".replace(/([A-Za-z][A-Za-z0-9 .,'/+#&;:@_-]*[A-Za-z0-9+#]|[A-Za-z])(?![^<]*>)/g,'<bdi>$1</bdi>')",""),
 ("/[؟!]$/","/[?!]$/"),
-("You can now ${","You can now: ${"),("fetch('lessons.json')","fetch('lessons.en.json')"),("fetch('projects.json')","fetch('projects.en.json')"),("fetch('deep.json')","fetch('deep.en.json')"),("fetch('cases.json')","fetch('cases.en.json')"),
+("You can now ${","You can now: ${"),("fetch('lessons.json')","fetch('lessons.en.json')"),("fetch('projects.json')","fetch('projects.en.json')"),("fetch('deep.json')","fetch('deep.en.json')"),("fetch('cases.json')","fetch('cases.en.json')"),("fetch('std.json')","fetch('std.en.json')"),("fetch('bank.json')","fetch('bank.en.json')"),
 ("startsWith('Which description')","startsWith('Which description')"),
 ],
 'path.js':[("After this you can ${","Goal: ${"),
