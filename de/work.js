@@ -1,6 +1,6 @@
 // تدريب امتحانات Goethe: المنهج، ومهام الكتابة والتكلم
 (()=>{
-let W=null,L,S,esc,mixed,app,$,$$,uml,addXp,save,fx,isDone,tick=0;const WK=window.WK={init(w,c){W=w;({L,S,esc,mixed,app,$,$$,uml,addXp,save,fx,isDone}=c)},stop(){clearInterval(tick)}},R='../art/c-',e=s=>esc(s),fm=s=>e(s).replace(/\n/g,'<br>'),AR={Lesen:'القراءة',Hören:'الاستماع',Schreiben:'الكتابة',Sprechen:'التكلم'},IM={Lesen:'lesen',Hören:'hoeren',Schreiben:'schreiben',Sprechen:'sprechen'},dn=id=>S.wk?.[id];
+let W=null,L,S,esc,mixed,app,$,$$,uml,addXp,save,fx,isDone,tick=0;const WK=window.WK={init(w,c){W=w;({L,S,esc,mixed,app,$,$$,uml,addXp,save,fx,isDone}=c)},stop(){clearInterval(tick)},tasks(lv){return W.t.filter(t=>t.lv==lv)}},R='../art/c-',e=s=>esc(s),fm=s=>e(s).replace(/\n/g,'<br>'),AR={Lesen:'القراءة',Hören:'الاستماع',Schreiben:'الكتابة',Sprechen:'التكلم'},IM={Lesen:'lesen',Hören:'hoeren',Schreiben:'schreiben',Sprechen:'sprechen'},dn=id=>S.wk?.[id];
 const prog=k=>{const q=L.filter(l=>l.lv==k),t=W.t.filter(t=>t.lv==k);return Math.round((q.filter(isDone).length/q.length*.5+(S.ex[k]||0)/100*.3+t.filter(t=>dn(t.id)!=null).length/t.length*.2)*100)};
 const tl=(k,x)=>W.t.filter(t=>t.lv==k&&t.k==x).map(t=>`<a class="btn ${dn(t.id)!=null?'ok1':''}" href="#work-${t.id}">${e(t.t)}</a>`).join('');
 let cur='A1';WK.std=()=>{const nx=L.find(l=>!isDone(l));cur=nx&&W.lv[nx.lv]?nx.lv:cur;draw()};

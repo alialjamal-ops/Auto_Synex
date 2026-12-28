@@ -2,7 +2,7 @@
 // الخطة المنتظمة: مراحل ← فصول ← مجموعات دروس، ولكل واحدة اختبارها
 (()=>{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const PASS={m:60,p:60,g:60,c:60,s:70,f:75},KN={w:'Chapter warm-up',m:'Writing test',p:'Speaking test',g:'Group test',c:'Chapter test',s:'Stage test',f:'Final exam'},NUM=['1','2','3','4','5','6','7','8','9','10','11','12'],NUF=['1','2','3','4','5'];
+const PASS={m:60,p:60,g:60,c:60,s:70,f:75},KN={w:'Chapter warm-up',m:'Writing test',p:'Speaking test',g:'Group test',c:'Chapter test',s:'Stage test',f:'Final exam'},NUM=['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18'],NUF=['1','2','3','4','5'];
 const GP=window.GP={PASS,KN,NUM,NUF};let H,P;
 // ---------- ذاكرة المسار: قوة كل درس، ومهام، وجلسة اليوم ----------
 const day=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),BX=[1,3,7,16,35,90];let G0=null;
