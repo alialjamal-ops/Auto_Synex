@@ -163,7 +163,7 @@ def bend(o,g,ln,side,a,b,f,piv,w,dep,hs=1):
     if o.type=='CURVE':
         for q,(v,_),p0,r0_ in zip(o.data.splines[0].points,out,ps,json.loads(o['rd'])):q.co=(*v,1);q.radius=r0_*(1+(hs-1)*max(0,min(1,((piv[2]-p0[2])/ln-.35)/.5))**1.5*(1 if len(LAY['arm'])>5 and o.name.startswith('t') and CUR=='media' else .35))
     else:
-        z=o.scale.x if 0 else 1;b0=json.loads(o['sc']);z=1+(hs-1)*max(0,min(1,((piv[2]-ps[0][2])/ln-.35)/.5));o.scale=[k*z for k in b0];o.location=out[0][0]+(Vector((0,0,0)) if hs==1 else Vector((0,-.12*(hs-1),.12*(hs-1))));o.rotation_euler=(0,-out[0][1]*side,0)
+        z=o.scale.x if 0 else 1;b0=json.loads(o['sc']);z=1+(hs-1)*max(0,min(1,((piv[2]-ps[0][2])/ln-.35)/.5));z=.001 if CUR=='media' and hs>1 and (piv[2]-ps[0][2])/ln>.5 else z;o.scale=[k*z for k in b0];o.location=out[0][0]+(Vector((0,0,0)) if hs==1 else Vector((0,-.12*(hs-1),.12*(hs-1))));o.rotation_euler=(0,-out[0][1]*side,0)
 GRIP={'de':dict(chin=(-22,26,86),heart=(-34,-26,72),belly=(-30,-50,70)),'code':dict(chin=(-34,30,72),heart=(-42,-24,62),belly=(-40,-44,62)),'media':dict(chin=(-46,22,96),heart=(-50,-34,78),belly=(-46,-62,78)),'prompt':dict(chin=(-38,-30,104),heart=(-48,-46,104),belly=(-30,-52,104))}
 def grips(n,J):
     g=GRIP[n];cx=J['neck'][0];w=abs(J['sh'][1][0]-cx);ex,ey=J['eyes'][1];D={'de':1,'code':1,'media':1,'prompt':1.2}[n]
