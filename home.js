@@ -28,13 +28,13 @@ show('de');
 // ---------- الشهادة تميل مع المؤشر ----------
 if(!still)$('#cert').addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const c=$('#cv');if(!c)return;const r=c.parentElement.getBoundingClientRect();c.style.setProperty('--cy',Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1))*9+'deg');c.style.setProperty('--cx',-Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1))*7+'deg')},{passive:true});
 // ---------- الطريق ----------
-const jr=$('#jr'),st=$('.jst',jr),sv=$('.jrd',jr),P=$$('.jp',st),fx=$('.jf',st);fx.innerHTML=AS.face('happy',innerWidth<861?70:92,'de');
+const jr=$('#jr'),st=$('.jst',jr),sv=$('.jrd',jr),P=$$('.jp',st),fx=$('.jf',st);fx.innerHTML=AS.face('idle',innerWidth<861?76:100,'de');
 const ps=$$('path',sv);let L=0,at=[];
 const build=()=>{const w=st.clientWidth,h=st.clientHeight,v=innerWidth<861,c=P.map(p=>[p.offsetLeft,p.offsetTop]),rt=D.documentElement.dir=='rtl',ed=v?(innerWidth-w)/2+40:Math.max(80,(innerWidth-w)/2+40),a=[rt?w+ed:-ed,c[0][1]+(v?0:30)],all=[a,...c];
  const d=all.map((p,i)=>{if(!i)return`M${p}`;const o=all[i-1],m=v?(o[1]+p[1])/2:(o[0]+p[0])/2;return v?`C${o[0]},${m} ${p[0]},${m} ${p}`:`C${m},${o[1]} ${m},${p[1]} ${p}`}).join('');
  sv.setAttribute('viewBox',`0 0 ${w} ${h}`);ps.forEach(p=>p.setAttribute('d',d));L=ps[1].getTotalLength();
  at=c.map(p=>{let a=0,z=L;for(let i=0;i<22;i++){const m=(a+z)/2,q=ps[1].getPointAtLength(m);(v?q.y<p[1]:rt?q.x>p[0]:q.x<p[0])?a=m:z=m}return a/L})};
-const draw=u=>{const l=L*u,q=ps[1].getPointAtLength(l);[1,2].forEach(i=>{ps[i].style.strokeDasharray=`${l} ${L+99}`;ps[i].style.opacity=l<2?0:''});const w=fx.offsetWidth;fx.style.transform=`translate(${q.x-w/2}px,${q.y-w*1.02-Math.abs(Math.sin(l/34))*9}px)`};
+const draw=u=>{const l=L*u,q=ps[1].getPointAtLength(l);[1,2].forEach(i=>{ps[i].style.strokeDasharray=`${l} ${L+99}`;ps[i].style.opacity=l<2?0:''});const w=fx.offsetWidth;fx.style.transform=`translate(${q.x-w/2}px,${q.y-w*1.02}px)`;const c=fx.firstElementChild,dx=q.x-(fx.lx??q.x);if(Math.abs(dx)>.4||Math.abs(q.y-(fx.ly??q.y))>.4){c?.walk?.(1,dx<0);clearTimeout(fx.wt);fx.wt=setTimeout(()=>c?.walk?.(0),260)}fx.lx=q.x;fx.ly=q.y};
 build();draw(1);
 if(still||!G){addEventListener('resize',()=>{build();draw(1)});return}
 G.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
