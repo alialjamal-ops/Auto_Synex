@@ -87,7 +87,7 @@ const run=(n,D)=>{document.body.classList.add('fs');const A=H.app,N=D.q.length;c
  const box=A.querySelector('#gs'),ft=A.querySelector('#gf'),B=A.querySelector('.gb i'),C=A.querySelector('#gr');
  const grid=()=>{C.textContent='';const m=D.q.filter((q,i)=>!filled(q,D.a[i])).length;B.style.width='100%';box.innerHTML=`<div class="win">${AS.face(m?'talk':'happy',120)}<h2>${m?`بقي ${AS.plural(m,['سؤال واحد','سؤالان','أسئلة','سؤالاً'])} بلا جواب`:'أجبت عن كل الأسئلة'}</h2><p>اضغط أي رقم لتراجعه.</p><div class="qg">${D.q.map((q,i)=>`<button data-i="${i}" class="${filled(q,D.a[i])?'f':''}">${i+1}</button>`).join('')}</div></div>`;ft.className='gf';ft.innerHTML='<button class="pri" id="sb">سلّم الاختبار</button>';box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{D.i=+b.dataset.i;show()});ft.querySelector('#sb').onclick=done};
  C.onclick=grid;
- const show=()=>{scrollTo(0,0);const i=D.i,q=D.q[i];C.textContent=`${i+1} / ${N}`;B.style.width=(i+1)/N*100+'%';box.classList.remove('in');void box.offsetWidth;box.classList.add('in');
+ let s1=1;const show=()=>{if(!s1)FL.swap(box);s1=0;scrollTo(0,0);const i=D.i,q=D.q[i];C.textContent=`${i+1} / ${N}`;B.style.width=(i+1)/N*100+'%';box.classList.remove('in');void box.offsetWidth;box.classList.add('in');
   box.innerHTML=qh(q,D.a[i]);ft.className='gf';ft.innerHTML=`<button class="pri" id="nx">${i==N-1?'راجع وسلّم':filled(q,D.a[i])?'التالي':'تخطَّ الآن'}</button>${i?'<button id="pv">السابق</button>':''}`;const nx=ft.querySelector('#nx'),up=()=>{save();nx.textContent=i==N-1?'راجع وسلّم':filled(q,D.a[i])?'التالي':'تخطَّ الآن'};
   nx.onclick=()=>{if(i==N-1)return grid();D.i++;save();show()};if(i)ft.querySelector('#pv').onclick=()=>{D.i--;save();show()};
   wire(box,q,D.a[i],v=>{D.a[i]=v;up()},()=>nx.click())

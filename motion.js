@@ -36,7 +36,7 @@ const judged=f=>{const ok=f.classList.contains('gok'),b=$$('#gs .ok,#gs .no').fi
 const all=Object.keys(IN).join();let q=0;const scan=()=>{q=0;$$(all).forEach(e=>{if(!seen.has(e)){seen.add(e);io.observe(e)}});road();walk()};
 const ask=()=>{if(!q)q=setTimeout(scan,70)};new MutationObserver(ms=>{let k=0;for(const m of ms){if(m.type=='attributes'){const c=m.target.classList;if(c.contains('gf')&&(c.contains('gok')||c.contains('gno'))&&!/\bg(ok|no)\b/.test(m.oldValue||''))judged(m.target)}else if(!FX.contains(m.target))k=1}if(k)ask()}).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
 if(D.readyState=='complete')ask();else addEventListener('load',ask);
-addEventListener('hashchange',()=>D.querySelector('main')?.animate([{opacity:.0},{opacity:1}],{duration:260,easing:'ease-out'}));
+if(!D.startViewTransition)addEventListener('hashchange',()=>D.querySelector('main')?.animate([{opacity:.0},{opacity:1}],{duration:260,easing:'ease-out'}));
 // ---------- إمالة البطاقات ----------
 const TL='.dr,.tiles a,.lv a,.stats div,.sum div';let tc;addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const c=e.target.closest?.(TL);if(tc&&tc!=c)tc.style.removeProperty('--rx'),tc.style.removeProperty('--ry');tc=c;if(!c)return;const r=c.getBoundingClientRect(),k=c.matches('.dr')?7:13;c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*k+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*k+'deg');c.style.setProperty('--gx',(e.clientX-r.left)/r.width*100+'%');c.style.setProperty('--gy',(e.clientY-r.top)/r.height*100+'%')},{passive:true});
 window.MO={burst,scan};
